@@ -1,0 +1,14 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <circle cx="200" cy="140" r="120" fill="url(#og)" fill-opacity="0.35"/>
+  <circle cx="1040" cy="520" r="120" fill="url(#og)" fill-opacity="0.25"/>
+  <text x="80" y="330" fill="#e5e7eb" font-family="Inter, Arial" font-size="64" font-weight="700">KANGA Adou Jésus – Portfolio</text>
+  <text x="80" y="390" fill="#9ca3af" font-family="Inter, Arial" font-size="28">Développeur Web & Mobile</text>
+</svg>
+

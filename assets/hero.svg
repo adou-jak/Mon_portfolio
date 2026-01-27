@@ -1,0 +1,16 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="40" fill="#111827"/>
+  <circle cx="260" cy="160" r="140" fill="url(#g)" fill-opacity="0.35"/>
+  <circle cx="980" cy="120" r="100" fill="url(#g)" fill-opacity="0.25"/>
+  <circle cx="900" cy="620" r="180" fill="url(#g)" fill-opacity="0.25"/>
+  <rect x="220" y="300" width="760" height="220" rx="20" fill="#0b1220" stroke="white" stroke-opacity="0.1"/>
+  <text x="250" y="380" fill="#e5e7eb" font-family="Inter, Arial" font-size="42" font-weight="700">Image de héros (remplacez-moi)</text>
+  <text x="250" y="430" fill="#9ca3af" font-family="Inter, Arial" font-size="22">Placez ici une image illustrative de votre activité.</text>
+</svg>
+
