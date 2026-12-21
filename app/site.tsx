@@ -45,6 +45,7 @@ import {
   testimonials,
 } from "../content/profile";
 import services from "../content/services.json";
+import { SkillIcon } from "./skill-icon";
 import skills from "../content/skills.json";
 import posts from "../content/articles.json";
 import routes from "./routes.json";
@@ -788,24 +789,16 @@ export default function Site({
                 </div>
                 <div className="card">
                   <h3>{cats[skill]}</h3>
-                  <div className="chips">
+                  <div className="chips skill-list" key={skill}>
                     {skills[skill][l].map((a, i) => {
-                      let logo = a.split(" ")[0].toLowerCase(),
-                        level = levels[skills[skill][0][i]];
+                      const name = skills[skill][0][i],
+                        level = levels[name];
                       return (
-                        <span key={a}>
-                          {[
-                            "linux",
-                            "python",
-                            "git",
-                            "github",
-                            "javascript",
-                            "vercel",
-                            "html5",
-                            "cisco",
-                          ].includes(logo) && (
-                            <img alt="" src={"/" + logo + ".svg"} />
-                          )}{" "}
+                        <span
+                          key={name}
+                          style={{ animationDelay: i * 42 + "ms" }}
+                        >
+                          <SkillIcon name={name} />
                           {a}{" "}
                           {level != null &&
                             t(

@@ -1040,3 +1040,34 @@ aside a {
     align-self: center;
   }
 }
+.skill-list span {
+  min-width: 0;
+  max-width: 100%;
+  background: color-mix(in srgb, var(--accent) 3%, var(--surface));
+  transition: border-color .2s, background-color .2s;
+}
+.skill-list .skill-symbol {
+  color: var(--accent);
+}
+.light .skill-list :is(.brand-linux,.brand-python,.brand-javascript,.brand-openai,.brand-cisco,.brand-nodedotjs) {
+  fill: #075aa5;
+}
+.skill-list span:hover {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  border-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site:not(.paused) .skill-list span {
+    animation: skill-in .36s ease-out backwards;
+  }
+  .site:not(.paused) .skill-list svg {
+    transition: transform .25s ease-out;
+  }
+  .site:not(.paused) .skill-list span:hover svg {
+    transform: translateY(-2px) scale(1.12);
+  }
+}
+@keyframes skill-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
