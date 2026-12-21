@@ -129,27 +129,58 @@ function Logo() {
 function Git() {
   return <span className="git" />;
 }
-function GlobeArt() {
+// Join existing arcs in both directions so the portrait never jumps between cities.
+const itinerary =
+  [1, 5, -10, -2, 4, -14, -6, -1]
+    .map((index, i) => {
+      const [x, y, cx, cy, tx, ty] = routes[Math.abs(index) - 1]
+        .replace(/[MQ]/g, "")
+        .split(/\s+/)
+        .map(Number);
+      const reverse = index < 0;
+      const start = i === 0 ? `M${x} ${y}` : "";
+      return start + ` Q${cx} ${cy} ${reverse ? x : tx} ${reverse ? y : ty}`;
+    })
+    .join("") + " Z";
+
+function GlobeArt({ paused }: { paused: boolean }) {
   return (
     <div className="orbital" aria-hidden="true">
       <picture>
         <source srcSet="/globe.avif" type="image/avif" />
         <img src="/globe.webp" fetchPriority="high" alt="" />
       </picture>
-      <svg viewBox="0 0 1000 1000">
-        {routes
-          .filter((_, i) => i % 3 === 0)
-          .map((d, i) => (
-            <circle key={d} r="3" fill="white">
+      {p.portrait && (
+        <svg viewBox="0 0 1000 1000">
+          <defs>
+            <clipPath id="traveller-crop">
+              <circle r="38" />
+            </clipPath>
+          </defs>
+          <g transform={paused ? "translate(471 547)" : undefined}>
+            {!paused && (
               <animateMotion
-                path={d}
-                dur={3 + (i % 4) + "s"}
-                begin={-i * 0.65 + "s"}
+                path={itinerary}
+                dur="26s"
+                rotate="0"
                 repeatCount="indefinite"
               />
-            </circle>
-          ))}
-      </svg>
+            )}
+            <g className="traveller">
+              <circle r="44" fill="#051327" stroke="#ff943c" strokeWidth="3" />
+              <image
+                href={p.portrait}
+                x="-89"
+                y="-44"
+                width="178"
+                height="267"
+                clipPath="url(#traveller-crop)"
+              />
+              <circle r="38" fill="none" stroke="#fff" strokeWidth="2" />
+            </g>
+          </g>
+        </svg>
+      )}
     </div>
   );
 }
@@ -527,7 +558,7 @@ export default function Site({
           <section id="accueil" className="hero">
             <div className="wrap stage">
               <div className="earth hero-art">
-                <GlobeArt />
+                <GlobeArt paused={pause} />
                 {p.portrait && (
                   <div className="profile-frame">
                     <img src={p.portrait} alt={p.name} fetchPriority="high" />

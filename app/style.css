@@ -662,8 +662,13 @@ aside a {
 .paused * {
   animation: none !important;
 }
-.paused .earth svg {
-  display: none;
+.traveller {
+  filter: drop-shadow(0 3px 7px #001129) drop-shadow(0 0 8px #ff873a80);
+}
+@media (max-width: 850px) {
+  .traveller {
+    transform: scale(1.18);
+  }
 }
 @media (max-width: 1210px) {
   .wrap {
@@ -854,9 +859,6 @@ aside a {
     animation: none !important;
     transition: none !important;
   }
-  .earth svg {
-    display: none;
-  }
 }
 .short {
   display: none;
@@ -957,7 +959,10 @@ aside a {
 }
 .profile-frame {
   position: absolute;
-  inset: 18.5%;
+  left: 12%;
+  top: 50%;
+  width: 22%;
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
   background: #061326;
@@ -968,7 +973,7 @@ aside a {
 }
 .profile-frame img {
   object-fit: cover;
-  object-position: center 3%;
+  object-position: center 1%;
   mask-image: none;
 }
 .profile-pair {
@@ -1029,4 +1034,9 @@ aside a {
     aspect-ratio: 1;
   }
 }
-@media (max-width:600px) { .earth.hero-art { margin-inline: -8%; align-self: center; } }
+@media (max-width: 600px) {
+  .earth.hero-art {
+    margin-inline: -8%;
+    align-self: center;
+  }
+}
