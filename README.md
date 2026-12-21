@@ -32,4 +32,4 @@ Ouvrir http://localhost:3000. Pour contrôler l’export statique, lancer `npm r
 
 ## Informations à valider
 
-Portrait, disponibilité, coordonnées, intitulés et justificatifs des diplômes, lieux et dates des expériences complémentaires, niveaux des compétences, autorisation de diffusion des projets et logo de Holy Groupe Digital & Print. Confirmer les pistes CompTIA Security+ et Microsoft Azure Fundamentals et relire les articles avant diffusion. Le dépôt Git de Sites reste distinct de ce dépôt GitHub.
+Portrait, disponibilité, coordonnées, intitulés et justificatifs des diplômes, lieux et dates des expériences complémentaires, niveaux des compétences, autorisation de diffusion des projets et logo de Holy Groupe Digital & Print. Relire les articles avant diffusion. Le dépôt Git de Sites reste distinct de ce dépôt GitHub.

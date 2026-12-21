@@ -77,9 +77,6 @@ def generate(lang, path):
          10.5, True, BLUE)
     line(tr("Planification éditoriale, création de contenus et gestion des réseaux sociaux.",
             "Editorial planning, content creation and social media management."), gap=15)
-    line(tr("Autres expériences en informatique", "Additional IT experience"), 12, True, NAVY, 2)
-    line(tr("Goethe-Institut (assistant IT), Huawei (stage informatique) et Orange Bank (support IT).",
-            "Goethe-Institut (IT assistant), Huawei (IT internship) and Orange Bank (IT support)."))
     section(tr("Entrepreneuriat", "Entrepreneurship"))
     line("Holy Groupe Digital & Print", 12, True, NAVY, 2)
     line(tr("Création de sites web, communication digitale, conception graphique et impression.",

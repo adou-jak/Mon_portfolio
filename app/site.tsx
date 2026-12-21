@@ -921,8 +921,6 @@ export default function Site({
                       CompTIA Network+ · Linux · DevOps ·{" "}
                       {t("Automatisation réseau", "Network automation")}
                     </dd>
-                    <dt>{t("Pistes à confirmer", "Under consideration")}</dt>
-                    <dd>CompTIA Security+ · Microsoft Azure Fundamentals</dd>
                   </dl>
                 </div>
               </div>

@@ -46,9 +46,6 @@ export const jobs = [
     "Communication digitale, gestion des médias sociaux et stratégie de contenu.",
     "Digital communication, social media management and content strategy.",
   ],
-  ["Goethe-Institut", "", "", "Assistant IT", "IT assistant"],
-  ["Huawei", "", "", "Stage en informatique", "IT internship"],
-  ["Orange Bank", "", "", "Support informatique", "IT support"],
   [
     "Holy Groupe Digital & Print",
     "",
