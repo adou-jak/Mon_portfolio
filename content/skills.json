@@ -1,0 +1,170 @@
+[
+  [
+    [
+      "Windows",
+      "Windows Server",
+      "Linux",
+      "Installation et configuration de postes",
+      "Maintenance informatique",
+      "Diagnostic matériel et logiciel",
+      "Gestion des périphériques",
+      "Gestion de parc informatique",
+      "Sauvegarde et restauration",
+      "Support utilisateurs"
+    ],
+    [
+      "Windows",
+      "Windows Server",
+      "Linux",
+      "Workstation setup",
+      "Computer maintenance",
+      "Hardware and software diagnostics",
+      "Peripherals",
+      "IT asset management",
+      "Backup and recovery",
+      "User support"
+    ]
+  ],
+  [
+    [
+      "TCP/IP",
+      "IPv4",
+      "Adressage et sous-réseaux",
+      "VLAN",
+      "DHCP",
+      "DNS",
+      "LAN et WLAN",
+      "Routage et commutation",
+      "Câblage réseau",
+      "Cisco Packet Tracer",
+      "Diagnostic réseau",
+      "Supervision réseau"
+    ],
+    [
+      "TCP/IP",
+      "IPv4",
+      "Addressing and subnetting",
+      "VLAN",
+      "DHCP",
+      "DNS",
+      "LAN and WLAN",
+      "Routing and switching",
+      "Network cabling",
+      "Cisco Packet Tracer",
+      "Network troubleshooting",
+      "Network monitoring"
+    ]
+  ],
+  [
+    [
+      "Fondamentaux de la cybersécurité",
+      "Sécurisation des postes de travail",
+      "Gestion des accès",
+      "Sensibilisation des utilisateurs",
+      "Protection des données",
+      "Sécurité des réseaux"
+    ],
+    [
+      "Cybersecurity fundamentals",
+      "Endpoint protection",
+      "Access management",
+      "User awareness",
+      "Data protection",
+      "Network security"
+    ]
+  ],
+  [
+    [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Python",
+      "PowerShell",
+      "Node.js",
+      "Git",
+      "GitHub",
+      "Vercel",
+      "Automatisation des tâches"
+    ],
+    [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Python",
+      "PowerShell",
+      "Node.js",
+      "Git",
+      "GitHub",
+      "Vercel",
+      "Task automation"
+    ]
+  ],
+  [
+    [
+      "Intelligence artificielle générative",
+      "Prompt engineering",
+      "Automatisation assistée par IA",
+      "ChatGPT",
+      "Création de contenus assistée par IA",
+      "Intégration de l'IA dans les processus professionnels"
+    ],
+    [
+      "Generative AI",
+      "Prompt engineering",
+      "AI-assisted automation",
+      "ChatGPT",
+      "AI-assisted writing",
+      "AI in business workflows"
+    ]
+  ],
+  [
+    [
+      "Stratégie digitale",
+      "Social Media Management",
+      "Community Management",
+      "Personal Branding",
+      "Content Marketing",
+      "Copywriting",
+      "Communication institutionnelle",
+      "Développement commercial",
+      "Analyse des performances",
+      "Création de contenus"
+    ],
+    [
+      "Digital strategy",
+      "Social media management",
+      "Community management",
+      "Personal branding",
+      "Content marketing",
+      "Copywriting",
+      "Institutional communication",
+      "Business development",
+      "Performance analysis",
+      "Content creation"
+    ]
+  ],
+  [
+    [
+      "Gestion de projets",
+      "Résolution de problèmes",
+      "Pensée analytique",
+      "Communication professionnelle",
+      "Travail en équipe",
+      "Adaptabilité",
+      "Organisation",
+      "Rédaction technique",
+      "Autonomie"
+    ],
+    [
+      "Project management",
+      "Problem solving",
+      "Analytical thinking",
+      "Professional communication",
+      "Teamwork",
+      "Adaptability",
+      "Organisation",
+      "Technical writing",
+      "Autonomy"
+    ]
+  ]
+]

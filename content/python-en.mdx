@@ -1,0 +1,9 @@
+## Start in read-only mode
+
+List files before renaming them. This example makes no changes.
+
+```python
+from pathlib import Path
+for file in sorted(Path(".").glob("*.csv")):
+    print(file.name)
+```

@@ -1,7 +1,0 @@
-<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="800" height="500" rx="24" fill="#0b1220"/>
-  <rect x="140" y="60" width="520" height="380" rx="40" fill="#111827" stroke="white" stroke-opacity="0.1"/>
-  <rect x="200" y="110" width="400" height="280" rx="28" fill="#0f172a"/>
-  <text x="240" y="260" fill="#e5e7eb" font-family="Inter, Arial" font-size="28" font-weight="700">Projet Mobile – aperçu</text>
-</svg>
-

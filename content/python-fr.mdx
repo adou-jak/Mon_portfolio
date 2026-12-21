@@ -1,0 +1,9 @@
+## Commencer en lecture seule
+
+Avant de renommer des fichiers, affichez leur liste. Cet exemple ne modifie rien.
+
+```python
+from pathlib import Path
+for file in sorted(Path(".").glob("*.csv")):
+    print(file.name)
+```
