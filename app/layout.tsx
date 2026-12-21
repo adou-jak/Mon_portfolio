@@ -2,9 +2,7 @@ import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/space-grotesk/index.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "./style.css";
-const url =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://adou-jak.khakiroadrunner7.chatgpt.site";
+import { siteOrigin as url } from "./origin";
 export const metadata = {
   metadataBase: new URL(url),
   title: "KANGA Adou Jésus — Adou JAK | Systèmes, réseaux & stratégie digitale",

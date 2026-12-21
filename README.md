@@ -25,8 +25,8 @@ Ouvrir http://localhost:3000. Pour contrôler l’export statique, lancer `npm r
 ## Déploiement sur Vercel
 
 1. Utiliser la branche main et conserver le fichier de verrouillage. Vérifier que les fichiers .env locaux et les dossiers de compilation sont ignorés.
-2. Importer ce dépôt dans Vercel. Pour utiliser la fonction api/contact.ts avec cet export statique, choisir le préréglage Other, la commande npm run build et le répertoire out. Vérifier que /api/contact est bien détecté comme fonction Node. Adapter public/robots.txt au domaine choisi.
-3. Définir NEXT_PUBLIC_SITE_URL avec l’origine HTTPS sans barre finale. Configurer CONTACT_TO, CONTACT_FROM sur un domaine expéditeur validé et RESEND_API_KEY dans les paramètres privés du projet. Définir NEXT_PUBLIC_CONTACT_ENDPOINT à /api/contact seulement lorsque la fonction est prête. Relancer le déploiement. L’export Sites reste autonome avec le formulaire masqué.
+2. Importer ce dépôt dans Vercel. Pour utiliser la fonction api/contact.ts avec cet export statique, choisir le préréglage Other, la commande npm run build et le répertoire out. Vérifier que /api/contact est bien détecté comme fonction Node. Les métadonnées, robots.txt et sitemap.xml reprennent automatiquement le domaine de production Vercel.
+3. Pour activer le formulaire ou imposer un domaine personnalisé, définir NEXT_PUBLIC_SITE_URL avec l’origine HTTPS sans barre finale. Configurer CONTACT_TO, CONTACT_FROM sur un domaine expéditeur validé et RESEND_API_KEY dans les paramètres privés du projet. Définir NEXT_PUBLIC_CONTACT_ENDPOINT à /api/contact seulement lorsque la fonction est prête. Relancer le déploiement. L’export Sites reste autonome avec le formulaire masqué.
 4. Tester un message réel consenti, la réception, les erreurs et le champ piège. Activer une limite de débit sur le point de réception avant diffusion publique. Ne pas utiliser le formulaire pour des dossiers administratifs.
 5. Contrôler les deux langues, le changement de thème, Ctrl + K, le terminal, les CV, les filtres et les pages de détail. Vérifier les rapports Lighthouse sur le domaine cible.
 
