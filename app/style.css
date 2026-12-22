@@ -1071,3 +1071,72 @@ aside a {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+.post-card {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.post-card small {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.post-card small span {
+  font-size: 1.3rem;
+  margin-right: 6px;
+}
+.post-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.post-icon {
+  font-size: 4rem;
+}
+.post-body {
+  line-height: 1.8;
+  max-width: 68ch;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.post-body h3 {
+  margin-top: 2em;
+  scroll-margin-top: 1rem;
+}
+.post-body :is(h3, strong) {
+  color: var(--ink);
+}
+.post-body ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+.post-body li {
+  margin: 0.65em 0;
+}
+.post-body li::marker {
+  color: var(--accent);
+}
+.post-body code {
+  font:
+    0.94em/1.75 "JetBrains Mono",
+    monospace;
+  color: var(--accent);
+}
+.post-body pre,
+.post-body blockquote {
+  background: var(--surface);
+  margin: 1.6em 0;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.post-body pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.post-body blockquote {
+  border-left: 3px solid var(--accent);
+}
+.post-body blockquote p {
+  margin: 0;
+}

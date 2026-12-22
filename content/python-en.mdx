@@ -1,9 +1,31 @@
-## Start in read-only mode
+Python connects operating systems, APIs and reports. Consider a routine job such as archiving logs older than 30 days. How can you make it reliable enough to schedule?
 
-List files before renaming them. This example makes no changes.
+## 1. Choose a repeatable task
 
-```python
-from pathlib import Path
-for file in sorted(Path(".").glob("*.csv")):
-    print(file.name)
+Start with a result you can verify. Examples include workstation inventories, disk space checks, certificate monitoring, backup checks and CSV or JSON reports.
+
+For log files, define the source directory, minimum file age and archive destination.
+
+## 2. Build an operations tool
+
+- **`pathlib`** handles files and paths.
+- **`argparse`** makes parameters explicit and validates input.
+- **`logging`** records timestamps, severity and context.
+
+Read secrets from environment variables or a secret manager. Keep them out of logs. Handle permission errors and full disks, returning a failure code for incomplete operations.
+
+## 3. Add a dry run
+
+A dry run lists proposed changes or deletions. Here is an example for a script that supports these options.
+
+```text
+python archive.py --source ./logs --jours 30 --dry-run
 ```
+
+Check the list against a test directory. Verify that you can read the archive before deleting anything. Running the script twice on the same files should avoid duplicates.
+
+## 4. Schedule and monitor
+
+Once the command works manually, schedule it with cron or Windows Task Scheduler. Use absolute paths, capture output and trigger an alert on a nonzero exit code.
+
+> **Rule of thumb** — Make the manual command reliable first. Add logging and exception handling before scheduling it.

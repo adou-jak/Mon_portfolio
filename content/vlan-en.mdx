@@ -1,7 +1,28 @@
-## Separate uses
+In a flat network, every device shares one broadcast domain. A loop or a broadcast storm can disrupt the entire business. Segmentation limits the impact of these incidents and helps control traffic.
 
-A VLAN groups devices in a logical broadcast domain. Teams can share a switch while using separate networks.
+## What is a VLAN?
 
-## Control traffic
+A virtual LAN groups devices at Layer 2 regardless of their physical location. Computers on different switches can share a VLAN. **IEEE 802.1Q** defines how Ethernet frames carry VLAN tags.
 
-Segmentation alone does not define allowed traffic. Document required access between groups and check filtering rules in a lab.
+## Access and trunk ports
+
+- An *access* port typically connects an endpoint to one VLAN using untagged frames.
+- A *trunk* carries multiple VLANs between switches or to a router or firewall. Frames are tagged, with a possible exception for the native VLAN.
+
+## Inter-VLAN routing and access controls
+
+Traffic between VLANs must cross a router, Layer 3 switch or firewall. Apply access control lists (ACLs) or firewall rules at this boundary.
+
+For example, allow administration workstations to reach printers on required services. Give guests internet access while blocking internal network access.
+
+## A small business example
+
+- `VLAN 10` — Administration and IT
+- `VLAN 20` — Office users
+- `VLAN 30` — Servers and network storage (NAS)
+- `VLAN 40` — VoIP and cameras
+- `VLAN 99` — Guests with client isolation enabled
+
+Separate cameras and phones if they need different permissions. Test an allowed service and a blocked connection from each zone.
+
+> **Common pitfall** — A VLAN alone cannot replace a firewall. Filter traffic between zones, limit the VLANs allowed on trunks, protect management access and match native VLAN settings at both ends.

@@ -1,7 +1,27 @@
-## Start with workflows
+Designing a small business network means balancing budget, reliability and growth. Ask the team what would happen if internet access went down for an hour. The answer helps set priorities.
 
-List critical applications, shared devices and services that need to stay available during outages for each team.
+## 1. Map the topology
 
-## Test a scenario
+Place routing and firewall functions at the edge. Connect devices to access switches and size uplinks to the core for the expected traffic. Check the PoE power budget for cameras and wireless access points.
 
-Use a lab to verify that guests have internet access without access to office printers. Write down the expected result first.
+## 2. Plan IP addressing
+
+Reserve separate ranges for servers and printers, workstations, guests and network infrastructure. Size subnets for three to five years of growth. Document static addresses and DHCP reservations.
+
+## 3. Measure wireless coverage
+
+Use wired Ethernet for fixed workstations and servers. Place access points based on user density, obstacles and interference. Test a busy meeting room since a strong signal in an empty room cannot guarantee capacity for the whole team.
+
+## 4. Protect access
+
+Combine stateful firewall rules, application controls and DNS filtering. Isolate guest Wi-Fi, require multifactor authentication for remote VPN or ZTNA access and schedule firmware updates.
+
+## 5. Keep services running
+
+Protect critical racks with a UPS. If the business depends on cloud services, plan a second WAN connection and test failover. Keep backups outside the main network and test restores.
+
+## 6. Maintain useful documentation
+
+Update the network diagram, port inventory, DHCP and DNS records and recovery instructions. After a change, ask a colleague to locate a printer port using the diagram.
+
+> **Takeaway** — A good network is one the team can monitor, expand and troubleshoot without guesswork.

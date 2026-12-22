@@ -1,1 +1,59 @@
-[["windows",0,"Comment diagnostiquer un ordinateur lent sous Windows ?","How to diagnose a slow Windows computer"],["pme",1,"Comment concevoir un réseau informatique pour une PME ?","Planning a small business network"],["python",3,"Comment automatiser les tâches informatiques avec Python ?","Automating IT tasks with Python"],["vlan",1,"Comprendre les VLAN et la segmentation réseau","Understanding VLANs and network segmentation"],["ia",4,"Comment utiliser l’intelligence artificielle au travail ?","Using artificial intelligence at work"],["digital",6,"Mon parcours entre informatique et marketing digital","My path from IT to digital marketing"],["international",8,"Mon expérience professionnelle à l’international","My experience working abroad"]]
+[
+  [
+    "windows",
+    0,
+    "Comment diagnostiquer un ordinateur lent sous Windows ?",
+    "How to diagnose a slow Windows computer",
+    "Méthode étape par étape pour identifier si une lenteur Windows vient du CPU, de la RAM, du stockage, du réseau ou d’un processus logiciel.",
+    "Find out whether CPU, memory, storage, networking or a background process is slowing down Windows.",
+    "💻"
+  ],
+  [
+    "pme",
+    1,
+    "Comment concevoir une infrastructure réseau pour une PME ?",
+    "How to design a small business network",
+    "Principes d’architecture réseau pour une PME : topologie, adressage, Wi-Fi, sécurité périmétrique, redondance et documentation.",
+    "Plan the topology, IP addresses, Wi-Fi coverage, perimeter security, redundancy and documentation for a small business network.",
+    "🌐"
+  ],
+  [
+    "vlan",
+    1,
+    "Comprendre les VLAN et la segmentation réseau",
+    "Understanding VLANs and network segmentation",
+    "Pourquoi et comment utiliser les VLAN (802.1Q) et le routage inter-VLAN pour réduire la surface d’attaque et maîtriser le trafic.",
+    "Use 802.1Q VLANs and inter-VLAN routing to control traffic and reduce the attack surface.",
+    "🔐"
+  ],
+  [
+    "python",
+    3,
+    "Comment automatiser les tâches informatiques avec Python ?",
+    "How to automate IT tasks with Python",
+    "Automatiser audits, fichiers, sauvegardes et contrôles réseau avec Python de façon sûre, reproductible et maintenable.",
+    "Build safe, repeatable and maintainable Python tools for audits, file management, backups and network checks.",
+    "🤖"
+  ],
+  [
+    "digital",
+    6,
+    "Mon parcours entre informatique, marketing digital et expérience internationale",
+    "My journey through IT, digital marketing and working abroad",
+    "Ce que la double culture technique et marketing apporte à la résolution de problèmes, à la pédagogie et aux projets numériques.",
+    "How IT and marketing experience shapes the way I solve problems, explain ideas and deliver digital projects.",
+    "🌍"
+  ],
+  [
+    "ia",
+    4,
+    "Comment utiliser l’intelligence artificielle au travail ?",
+    "Using artificial intelligence at work"
+  ],
+  [
+    "international",
+    8,
+    "Mon expérience professionnelle à l’international",
+    "My experience working abroad"
+  ]
+]

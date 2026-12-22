@@ -387,22 +387,32 @@ export default function Site({
     );
   };
   const article = (i: number) => (
-    <a className="card" key={i} href={"/" + posts[i][0] + "/"}>
+    <a className="card post-card" key={i} href={"/" + posts[i][0] + "/"}>
       <small>
+        {posts[i][6] ? (
+          <span aria-hidden="true">{posts[i][6]} </span>
+        ) : (
+          t("Brouillon · ", "Draft · ")
+        )}
         {topics[+posts[i][1]]} · {items[i + 8][l].minutes} min
       </small>
       <h3>{items[i + 8][l].title}</h3>
+      {posts[i][4 + l] && <p>{posts[i][4 + l]}</p>}
     </a>
   );
   const detail = items[initial]?.[l],
     pr = projects[initial],
+    post = posts[initial - projects.length],
     DetailIcon = icons[initial] || BookOpen;
   const filtered = posts
     .map((a, i) => i)
     .filter(
       (i) =>
         (topic < 0 || topic === posts[i][1]) &&
-        items[i + 8][l].title.toLowerCase().includes(q.toLowerCase()),
+        [items[i + 8][l].title, posts[i][4 + l], topics[+posts[i][1]]]
+          .join(" ")
+          .toLowerCase()
+          .includes(q.trim().toLowerCase()),
     );
   const request =
     t(
@@ -507,12 +517,21 @@ export default function Site({
         <main className="wrap detail">
           <a href={pr ? "/#projets" : "/#blog"}>{pr ? nav[4] : nav[8]}</a>
           <div className="illustration">
-            <DetailIcon />
+            {post?.[6] ? (
+              <span className="post-icon" aria-hidden="true">
+                {post[6]}
+              </span>
+            ) : (
+              <DetailIcon />
+            )}
           </div>
           <small className={pr ? "state s" + initial : ""}>
             {pr
               ? String(pr[2 + l]) + " · " + pr[4]
-              : t("Brouillon", "Draft") + " · " + detail.minutes + " min"}
+              : (post[4] ? topics[+post[1]] : t("Brouillon", "Draft")) +
+                " · " +
+                detail.minutes +
+                " min"}
           </small>
           <h1>{detail.title}</h1>
           {!pr && (
@@ -524,7 +543,9 @@ export default function Site({
               ))}
             </aside>
           )}
-          <article>{detail.body}</article>
+          <article className={post ? "post-body" : undefined}>
+            {detail.body}
+          </article>
           <Button
             onClick={async () => {
               try {
@@ -963,12 +984,6 @@ export default function Site({
           <section id="blog">
             <div className="wrap">
               {head(8, t("Notes et ressources", "Notes and resources"))}
-              <p>
-                {t(
-                  "Articles en préparation · Brouillons",
-                  "Work in progress · Drafts",
-                )}
-              </p>
               <div className="actions">
                 <input
                   type="search"

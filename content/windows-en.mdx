@@ -1,7 +1,31 @@
-## Observe before making changes
+A slow PC often means one resource cannot keep up. Before reinstalling Windows, reproduce the slowdown with a specific task, such as opening a file. Time it so you can compare results after each change.
 
-Open Task Manager with Ctrl + Shift + Esc. Reproduce the slowdown and look for sustained resource use. A busy disk can slow down a system even when CPU use is low.
+## 1. Find the bottleneck
 
-## Test the hypothesis
+Press **Ctrl + Shift + Esc** to open Task Manager. Check the *Performance* tab, then sort processes by the busiest resource. Open Resource Monitor (`resmon`) for more detail.
 
-Identify which process reads the disk. Let updates finish and repeat the same test. Back up data before changing hardware.
+- **CPU consistently near 100%.** Identify the busiest process. Check indexing, background jobs and antivirus scans.
+- **Memory usage above 85–90%.** Treat this as a clue. Low available memory combined with heavy paging can slow the system down. Close a few browser tabs and repeat the test.
+- **100% disk activity with low throughput.** Find the processes reading or writing small files. Check for updates, then review drive health and firmware. High activity alone cannot confirm HDD or SSD failure.
+- **Network.** If only shared files open slowly, compare a local copy. Check network traffic and repeat over Ethernet to distinguish Wi-Fi issues from server delays.
+
+## 2. Audit startup and scheduled tasks
+
+Disable nonessential startup apps one at a time. Sign back in and check which third-party services and scheduled tasks run in the background. Compare startup times after each change.
+
+## 3. Check Windows and cooling
+
+If you suspect damaged system files, open Command Prompt as administrator. Run these commands in order, waiting for the first to finish.
+
+```text
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+```
+
+Monitor CPU temperature and clock speed under load. A slowdown as the computer heats up may indicate thermal throttling. Check vents, dust buildup and fan operation.
+
+## 4. Test applications and security
+
+Try a fresh user profile or a clean boot. If the problem disappears, re-enable apps gradually. Run a targeted malware scan and check browser extensions for excessive memory use.
+
+> **Takeaway** — Repeat your original test to distinguish hardware, Windows, network and usage issues.

@@ -1,7 +1,28 @@
-## Séparer les usages
+Dans un réseau plat, tous les équipements partagent le même domaine de diffusion. Une boucle ou un excès de trafic de diffusion peut perturber toute l’organisation. La segmentation limite la portée de ces incidents et aide à contrôler les communications.
 
-Un VLAN regroupe des appareils dans un même domaine de diffusion logique. Deux équipes peuvent ainsi partager un commutateur tout en utilisant des réseaux distincts.
+## Qu’est-ce qu’un VLAN ?
 
-## Contrôler les échanges
+Un VLAN est un réseau local logique qui regroupe des équipements au niveau 2, indépendamment de leur emplacement physique. Deux postes reliés à des commutateurs différents peuvent ainsi partager le même VLAN. La norme **IEEE 802.1Q** définit notamment le marquage des trames.
 
-La séparation seule ne décrit pas les flux autorisés. Documentez les accès nécessaires entre groupes puis validez les règles de filtrage dans un laboratoire.
+## Ports access et trunk
+
+- Un port *access* rattache généralement un équipement final à un seul VLAN. Le poste envoie et reçoit des trames non marquées.
+- Un port *trunk* transporte plusieurs VLAN entre des commutateurs ou vers un routeur ou un pare-feu. Les trames portent un identifiant de VLAN, avec une exception possible pour le VLAN natif.
+
+## Routage inter-VLAN et contrôle des flux
+
+Pour communiquer entre VLAN, les équipements passent par un routeur, un commutateur de niveau 3 ou un pare-feu. Applique à ce niveau des listes de contrôle d’accès (ACL) ou des règles de pare-feu.
+
+Par exemple, autorise les postes d’administration à joindre les imprimantes sur les services nécessaires. Autorise les invités à accéder à Internet tout en bloquant leur accès au réseau interne.
+
+## Exemple de segmentation pour une PME
+
+- `VLAN 10` — Administration et informatique
+- `VLAN 20` — Utilisateurs et bureautique
+- `VLAN 30` — Serveurs et stockage réseau (NAS)
+- `VLAN 40` — Téléphonie IP et caméras
+- `VLAN 99` — Invités avec isolation des clients activée
+
+Si les caméras et les téléphones nécessitent des droits différents, sépare-les en deux VLAN. Vérifie ensuite depuis chaque zone qu’un service autorisé répond et qu’un accès interdit reste bloqué.
+
+> **Piège fréquent** — Un VLAN seul ne fait pas office de pare-feu. Filtre les flux entre zones, limite les VLAN autorisés sur les trunks et protège le réseau de gestion. Vérifie aussi la cohérence du VLAN natif aux deux extrémités de chaque liaison.

@@ -1,7 +1,27 @@
-## Partir des usages
+Concevoir le réseau d’une PME, c’est arbitrer entre budget, fiabilité et évolutivité. Commence par demander à l’équipe ce qui se passerait si Internet devenait indisponible pendant une heure. La réponse aide à hiérarchiser les investissements.
 
-Pour chaque équipe, notez les applications indispensables, les équipements partagés et ce qui doit rester accessible pendant une panne.
+## 1. Dessiner la topologie
 
-## Tester un scénario
+Place le routeur et le pare-feu en périphérie. Relie les postes aux commutateurs d’accès et dimensionne les liaisons vers le cœur de réseau selon les volumes de trafic. Si les caméras ou les bornes Wi-Fi sont alimentées par Ethernet, vérifie le budget électrique PoE des commutateurs.
 
-Sur une maquette, vérifiez qu’un visiteur accède à Internet sans atteindre les imprimantes internes. Documentez le résultat attendu avant le test.
+## 2. Prévoir le plan d’adressage IP
+
+Réserve des plages distinctes pour les serveurs et imprimantes, les postes utilisateurs, les invités et les équipements réseau. Choisis des masques adaptés au nombre d’appareils attendu dans trois à cinq ans. Documente les adresses fixes et les réservations DHCP.
+
+## 3. Mesurer la couverture Wi-Fi
+
+Privilégie le câblage RJ45 pour les postes fixes et les serveurs. Place les bornes selon la densité réelle des utilisateurs, les obstacles et les interférences. Teste la salle de réunion lorsqu’elle est occupée, car une bonne réception à vide ne garantit pas un débit suffisant pour toute l’équipe.
+
+## 4. Protéger les accès
+
+Associe un pare-feu à inspection d’état, un filtrage applicatif adapté et un filtrage DNS. Isole le Wi-Fi invité. Exige une authentification multifacteur (MFA) pour les accès distants par VPN ou ZTNA. Planifie les mises à jour des micrologiciels.
+
+## 5. Assurer la continuité d’activité
+
+Protège les baies critiques avec un onduleur (UPS). Si l’activité dépend du cloud, prévois un second lien WAN et teste le basculement. Conserve des sauvegardes hors du réseau principal et vérifie qu’une restauration fonctionne.
+
+## 6. Maintenir une documentation utile
+
+Garde à jour le schéma logique, l’inventaire des ports, les tables DHCP et DNS ainsi que la procédure de reprise. Après une modification, demande à un collègue de retrouver le port d’une imprimante à l’aide du schéma.
+
+> **À retenir** — Une infrastructure adaptée à la PME est une infrastructure que son équipe sait superviser, faire évoluer et dépanner sans improviser.

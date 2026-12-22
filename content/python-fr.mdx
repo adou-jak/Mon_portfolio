@@ -1,9 +1,31 @@
-## Commencer en lecture seule
+En administration et en support, Python permet de relier le système, des API et des rapports. Prenons une tâche de maintenance courante, l’archivage des journaux de plus de 30 jours. Comment la rendre fiable avant de la planifier ?
 
-Avant de renommer des fichiers, affichez leur liste. Cet exemple ne modifie rien.
+## 1. Choisir une tâche répétitive
 
-```python
-from pathlib import Path
-for file in sorted(Path(".").glob("*.csv")):
-    print(file.name)
+Commence par une opération dont tu peux vérifier le résultat. Quelques exemples sont l’inventaire des postes, le contrôle de l’espace disque, le suivi des certificats, la vérification des sauvegardes ou la génération de rapports CSV et JSON.
+
+Pour les journaux, précise le dossier à parcourir, l’âge minimal des fichiers et la destination des archives.
+
+## 2. Structurer le script comme un outil d’exploitation
+
+- **`pathlib`** simplifie la manipulation des chemins et des fichiers.
+- **`argparse`** rend les paramètres explicites et permet de rejeter une valeur incorrecte.
+- **`logging`** conserve l’heure, le niveau de gravité et le contexte de chaque événement.
+
+Charge les secrets depuis des variables d’environnement ou un gestionnaire de secrets. Évite de les écrire dans les journaux. Traite les erreurs de permission ou de disque plein et renvoie un code d’échec si l’opération reste incomplète.
+
+## 3. Prévoir un mode simulation
+
+Un mode *dry-run* affiche ce que le script modifierait ou supprimerait. Voici un exemple de commande pour un script qui accepte ces paramètres.
+
+```text
+python archive.py --source ./logs --jours 30 --dry-run
 ```
+
+Vérifie la liste obtenue sur un dossier de test. Avant toute suppression, contrôle que l’archive peut être relue. Une deuxième exécution sur les mêmes fichiers doit éviter les doublons.
+
+## 4. Planifier et tracer
+
+Une fois la commande validée manuellement, programme son exécution avec cron ou le Planificateur de tâches de Windows. Utilise des chemins absolus, enregistre les sorties et déclenche une alerte en cas de code retour non nul.
+
+> **Règle d’or** — Fiabilise d’abord la commande manuelle. Ajoute ensuite la journalisation et la gestion des exceptions avant de confier son exécution au planificateur.

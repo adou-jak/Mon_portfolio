@@ -1,7 +1,31 @@
-## Observer avant de modifier
+Un PC qui rame est souvent le signe qu’une ressource ne suit plus. Avant de réinstaller Windows, reproduis la lenteur avec une tâche précise, comme l’ouverture d’un fichier. Note le temps nécessaire pour pouvoir comparer les résultats après chaque changement.
 
-Ouvrez le Gestionnaire des tâches avec Ctrl + Maj + Échap. Reproduisez le ralentissement et regardez quelle ressource reste saturée. Un disque très sollicité peut ralentir un poste dont le processeur est peu occupé.
+## 1. Isoler la ressource saturée
 
-## Vérifier l’hypothèse
+Appuie sur **Ctrl + Maj + Échap** pour ouvrir le Gestionnaire des tâches. Consulte l’onglet *Performances*, puis trie les processus selon la ressource la plus sollicitée. Le Moniteur de ressources (`resmon`) permet d’affiner le diagnostic.
 
-Identifiez le processus qui effectue les lectures. Attendez la fin des mises à jour puis répétez le même test. Sauvegardez les données avant une intervention matérielle.
+- **Processeur proche de 100 % en continu.** Repère la tâche qui monopolise le CPU. Vérifie notamment l’indexation, les tâches de fond et les analyses antivirus.
+- **Mémoire occupée à 85–90 % ou plus.** Ce seuil est un indice. Si la mémoire disponible reste faible et que Windows multiplie les échanges avec le disque, la réactivité peut chuter. Ferme quelques onglets et refais le test.
+- **Disque actif à 100 % avec un faible débit.** Identifie les processus qui lisent ou écrivent de petits fichiers. Vérifie les mises à jour en cours, puis l’état du HDD ou du SSD et son micrologiciel. Ce chiffre seul ne prouve pas une panne.
+- **Réseau.** Si seuls les fichiers partagés sont lents à ouvrir, compare avec une copie locale. Observe le trafic réseau et refais le test en Ethernet pour distinguer un problème Wi-Fi d’un délai côté serveur.
+
+## 2. Examiner le démarrage et les tâches planifiées
+
+Désactive un à un les lanceurs non essentiels dans les applications de démarrage. Après reconnexion, regarde quels services tiers ou tâches planifiées se lancent en silence. Compare le temps de démarrage avant et après chaque changement.
+
+## 3. Vérifier Windows et le refroidissement
+
+Si tu soupçonnes des fichiers système endommagés, ouvre une invite de commandes en tant qu’administrateur. Exécute ces commandes dans l’ordre et attends la fin de la première avant de lancer la seconde.
+
+```text
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+```
+
+Surveille aussi les températures et la fréquence du processeur sous charge. Si le PC ralentit à mesure qu’il chauffe, le processeur peut réduire sa fréquence pour se protéger (*thermal throttling*). Vérifie les aérations, la poussière et le fonctionnement du ventilateur.
+
+## 4. Tester les applications et la sécurité
+
+Essaie un profil utilisateur neuf ou un démarrage minimal. Si le problème disparaît, réactive les applications progressivement pour isoler la cause. Lance une analyse antivirus ciblée et vérifie les extensions du navigateur qui consomment beaucoup de mémoire.
+
+> **Conclusion** — Refais le test de départ. Le résultat doit t’aider à distinguer le matériel (RAM, stockage, refroidissement), Windows (services, fichiers système), le réseau et les usages (onglets, logiciels résidents).
